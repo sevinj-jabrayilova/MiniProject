@@ -1,0 +1,48 @@
+﻿using Domain.Models;
+using Repository.Data;
+using Repository.Repositories;
+using Repository.Repositories.Interfaces;
+using Service.Services.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Service.Services
+{
+    public class GroupService : IGroupService
+    {
+        private readonly IGroupRepository _grouprepository;
+        private static int _id = 0;
+
+        public GroupService()
+        {
+            _grouprepository = new GroupRepository();
+        }
+
+        public void Create(Group group)
+        {
+            _id ++;
+            group.Id = _id;
+            _grouprepository.Create(group);
+        }
+
+        public Group GetById(int id) 
+        {
+            return _grouprepository.GetById(id) ?? throw new Exception("NotFound");
+        }
+        public Group[] GetAllGroupsByRoom(string room)
+        {
+            return AppDbContext<Group>.datas.Where(m => m.Room == room).ToArray() ?? throw new Exception("NotFound");
+        }
+
+        public Group[] GetAllGroupsByTeacher(string teacher)
+        {
+            teacher = teacher.ToLower().Trim().Replace(" ", "");
+            return AppDbContext<Group>.datas.Where(m => m.Teacher == teacher).ToArray();
+        }
+
+        
+    }
+}

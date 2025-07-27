@@ -1,4 +1,6 @@
-﻿using Repository.Repositories.Interfaces;
+﻿using Domain.Models;
+using Repository.Data;
+using Repository.Repositories.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,17 +13,21 @@ namespace Repository.Repositories
     {
         public void Create(T data)
         {
-            throw new NotImplementedException();
+            AppDbContext<T>.datas.Add(data);
         }
 
         public void Delete(int id)
         {
-            throw new NotImplementedException();
+            var isCorrectId = AppDbContext<T>.datas.FirstOrDefault(m => m.Id == id);
+            if (isCorrectId == null)
+            {
+                throw new Exception("NotFound");
+            }
         }
 
         public T GetById(int id)
         {
-            throw new NotImplementedException();
+            return AppDbContext<T>.datas.FirstOrDefault(m => m.Id == id) ?? throw new Exception("NotFound");
         }
 
         public void Update(T data)

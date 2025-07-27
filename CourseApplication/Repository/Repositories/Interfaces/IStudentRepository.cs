@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace Repository.Repositories.Interfaces
 {
-    internal class IStudentRepository
+    public interface IStudentRepository
     {
+
     }
 }
