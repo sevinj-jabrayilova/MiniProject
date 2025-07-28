@@ -10,9 +10,12 @@ namespace Service.Services.Interfaces
     public interface IGroupService
     {
         void Create(Group group);
+        IEnumerable<Group> GetAll();
         Group GetById(int id);
-        Group[] GetAllGroupsByTeacher(string teacher);
-        Group[] GetAllGroupsByRoom(string room);
+        void Update(Group data);
+        void Delete(int id);
+        IEnumerable<Group> GetAllGroupsByTeacher(string teacher);
+        IEnumerable<Group> GetAllGroupsByRoom(string room);
 
     }
 }

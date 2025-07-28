@@ -9,7 +9,7 @@ namespace Service.Services.Helpers.Constants
     public class ValidationMessages
     {
         public const string Required = "This input can not required";
-        public const string FormatWrong = "Format is wrong";
+        public const string FormatWrong = "Format is wrong, please enter again";
         public const string Success = "We successfully do this!";
     }
 }

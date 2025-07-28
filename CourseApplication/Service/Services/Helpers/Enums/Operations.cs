@@ -9,6 +9,9 @@ namespace Service.Services.Helpers.Enums
     public enum Operations
     {
         CreateDatas = 1,
-        GetDatasById
+        GetDatasById,
+        DleteDatasById,
+        GetAllDatas,
+        GetAllDatasByRoom
     }
 }

@@ -68,7 +68,7 @@ namespace CourseApplication.Controller
         public void GetById()
         {
             Console.WriteLine("Enter group id:");
-        Id: string idstr = Console.ReadLine();
+            Id: string idstr = Console.ReadLine();
             try
             {
                 bool isCorrect = int.TryParse(idstr, out int id);
@@ -95,6 +95,81 @@ namespace CourseApplication.Controller
                 Console.WriteLine(ex.Message);
                 goto Id;
             }
+        }
+
+        public void Delete()
+        {
+            Console.WriteLine("Enter group id:");
+            Id: string idstr = Console.ReadLine();
+
+            try
+            {
+                if (string.IsNullOrWhiteSpace(idstr))
+                {
+                    Console.WriteLine(ValidationMessages.Required);
+                    goto Id;
+                }
+
+                if (int.TryParse(idstr, out int id))
+                {
+                    _groupService.Delete(id);
+                    Console.WriteLine(ValidationMessages.Success);
+                }
+                else
+                {
+                    Console.WriteLine(ValidationMessages.FormatWrong);
+                    goto Id;
+                }
+            }
+            catch (NotFoundExceptions ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            
+        }
+
+        public void GetAll()
+        {
+            var group = _groupService.GetAll();
+
+            foreach (var item in group)
+            {
+                Console.WriteLine($"{item.Id}:{item.Name}, {item.Room}: {item.Teacher}");
+            }
+        }
+
+        public void GetAllGroupsByRoom()
+        {
+            Console.WriteLine("Enter room:");
+            Room: string room = Console.ReadLine();
+
+            var groups = _groupService.GetAllGroupsByRoom(room);
+
+            if (string.IsNullOrWhiteSpace(room))
+            {
+                Console.WriteLine(ValidationMessages.Required);
+                goto Room;
+            }
+
+            foreach (var item in groups)
+            {
+                Console.WriteLine($"In {item.Room} studying groups:");
+                Console.WriteLine($"{item.Id}:{item.Name}: {item.Teacher}");
+            }
+
+            try
+            {
+                if(groups == null)
+                {
+                    throw new NotFoundExceptions("notffound");
+                }
+            }
+            catch (NotFoundExceptions ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+
+            
         }
     }
 }

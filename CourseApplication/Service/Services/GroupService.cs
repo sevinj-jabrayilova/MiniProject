@@ -2,6 +2,7 @@
 using Repository.Data;
 using Repository.Repositories;
 using Repository.Repositories.Interfaces;
+using Service.Services.Helpers.Exceptions;
 using Service.Services.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -30,19 +31,40 @@ namespace Service.Services
 
         public Group GetById(int id) 
         {
-            return _grouprepository.GetById(id) ?? throw new Exception("NotFound");
+            return _grouprepository.GetById(id) ?? throw new NotFoundExceptions("NotFound");
         }
-        public Group[] GetAllGroupsByRoom(string room)
+        public IEnumerable<Group> GetAllGroupsByRoom(string room)
         {
-            return AppDbContext<Group>.datas.Where(m => m.Room == room).ToArray() ?? throw new Exception("NotFound");
+            return AppDbContext<Group>.datas.Where(m => m.Room == room).ToArray() ?? throw new NotFoundExceptions("NotFound");
         }
 
-        public Group[] GetAllGroupsByTeacher(string teacher)
+        public IEnumerable<Group> GetAllGroupsByTeacher(string teacher)
         {
             teacher = teacher.ToLower().Trim().Replace(" ", "");
-            return AppDbContext<Group>.datas.Where(m => m.Teacher == teacher).ToArray();
+            return AppDbContext<Group>.datas.Where(m => m.Teacher == teacher).ToArray() ?? throw new NotFoundExceptions("NotFound");
         }
 
-        
+        public void Update(Group data)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Delete(int id)
+        {
+            var data = _grouprepository.GetById(id);
+            if (data == null)
+            {
+                throw new NotFoundExceptions("Data not found");
+            }
+            else
+            {
+                _grouprepository.Delete(data);
+            }
+        }
+
+        public IEnumerable<Group> GetAll()
+        {
+            return AppDbContext<Group>.datas;
+        }
     }
 }

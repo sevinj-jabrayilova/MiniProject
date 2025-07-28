@@ -12,6 +12,6 @@ namespace Repository.Repositories.Interfaces
         void Create(T data);
         void Update (T data);
         T GetById (int id);
-        void Delete(int id);
+        void Delete(T data);
     }
 }

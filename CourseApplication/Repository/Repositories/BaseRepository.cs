@@ -16,18 +16,14 @@ namespace Repository.Repositories
             AppDbContext<T>.datas.Add(data);
         }
 
-        public void Delete(int id)
+        public void Delete(T data)
         {
-            var isCorrectId = AppDbContext<T>.datas.FirstOrDefault(m => m.Id == id);
-            if (isCorrectId == null)
-            {
-                throw new Exception("NotFound");
-            }
+            AppDbContext<T>.datas.Remove(data);
         }
 
         public T GetById(int id)
         {
-            return AppDbContext<T>.datas.FirstOrDefault(m => m.Id == id) ?? throw new Exception("NotFound");
+            return AppDbContext<T>.datas.FirstOrDefault(m => m.Id == id);
         }
 
         public void Update(T data)

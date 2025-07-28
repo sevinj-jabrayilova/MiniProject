@@ -12,7 +12,12 @@ while (true)
 
     Operation: string operationstr = Console.ReadLine();
 
-    if(int.TryParse(operationstr, out int operation))
+    if (string.IsNullOrWhiteSpace(operationstr))
+    {
+        Console.WriteLine(ValidationMessages.Required);
+    }
+
+    else if(int.TryParse(operationstr, out int operation))
     {
         switch (operation) 
         {
@@ -22,8 +27,17 @@ while (true)
             case (int)Operations.GetDatasById:
                 groupcontroller.GetById();
                 break;
+            case (int)Operations.DleteDatasById:
+                groupcontroller.Delete();
+                break;
+            case (int)Operations.GetAllDatas:
+                groupcontroller.GetAll();
+                break;
+            case (int)Operations.GetAllDatasByRoom:
+                groupcontroller.GetAllGroupsByRoom();
+                break;
             default:
-                Console.WriteLine("Enter right operation:");
+                Console.WriteLine("please, enter right operation:");
                 break;
         }
 
@@ -37,5 +51,5 @@ while (true)
 
 void Menues()
 {
-    Console.WriteLine("Select one operation: 1 - creategroup, 2 - findById");
+    Console.WriteLine("Select one operation: 1 - CreateGroup, 2 - FindById, 3 - Delete, 4 - GetAll, 5 - GetAllGroupsByRoom");
 }
