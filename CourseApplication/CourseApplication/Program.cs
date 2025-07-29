@@ -5,6 +5,7 @@ using Service.Services.Helpers.Constants;
 using Service.Services.Helpers.Enums;
 
 GroupController groupcontroller  = new GroupController();
+StudentController studentcontroller = new StudentController();
 
 while (true)
 {
@@ -36,6 +37,15 @@ while (true)
             case (int)Operations.GetAllDatasByRoom:
                 groupcontroller.GetAllGroupsByRoom();
                 break;
+            case (int)Operations.GetAllDatasByTeacher:
+                groupcontroller.GetAllGroupsByTeacher();
+                break;
+            case (int)Operations.CreateStudents:
+                studentcontroller.CreateStudent();
+                break;
+            case (int)Operations.GetAllStudents:
+                studentcontroller.GetAllStudents();
+                break;
             default:
                 Console.WriteLine("please, enter right operation:");
                 break;
@@ -51,5 +61,11 @@ while (true)
 
 void Menues()
 {
-    Console.WriteLine("Select one operation: 1 - CreateGroup, 2 - FindById, 3 - Delete, 4 - GetAll, 5 - GetAllGroupsByRoom");
+    Console.WriteLine("------------------------------------------------------------------------------------------------------------");
+    Console.WriteLine("| Selecet one group operation:                                                                             |");
+    Console.WriteLine("| 1 - CreateGroup, 2 - FindById, 3 - Delete, 4 - GetAll, 5 - GetAllGroupsByRoom, 6 - GetAllGroupsByTeacher |");
+    Console.WriteLine("------------------------------------------------------------------------------------------------------------");
+    Console.WriteLine("| Select one Student operation:                                                                            |");
+    Console.WriteLine("| 7 - Create students, 8 - GetAllStudents                                                                  |");
+    Console.WriteLine("------------------------------------------------------------------------------------------------------------");
 }

@@ -12,6 +12,9 @@ namespace Service.Services.Helpers.Enums
         GetDatasById,
         DleteDatasById,
         GetAllDatas,
-        GetAllDatasByRoom
+        GetAllDatasByRoom,
+        GetAllDatasByTeacher,
+        CreateStudents,
+        GetAllStudents
     }
 }

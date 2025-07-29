@@ -35,13 +35,13 @@ namespace Service.Services
         }
         public IEnumerable<Group> GetAllGroupsByRoom(string room)
         {
-            return AppDbContext<Group>.datas.Where(m => m.Room == room).ToArray() ?? throw new NotFoundExceptions("NotFound");
+            return AppDbContext<Group>.datas.Where(m => m.Room == room).ToArray();
         }
 
         public IEnumerable<Group> GetAllGroupsByTeacher(string teacher)
         {
             teacher = teacher.ToLower().Trim().Replace(" ", "");
-            return AppDbContext<Group>.datas.Where(m => m.Teacher == teacher).ToArray() ?? throw new NotFoundExceptions("NotFound");
+            return AppDbContext<Group>.datas.Where(m => m.Teacher == teacher).ToArray();
         }
 
         public void Update(Group data)

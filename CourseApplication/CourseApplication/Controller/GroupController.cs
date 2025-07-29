@@ -40,11 +40,24 @@ namespace CourseApplication.Controller
                 goto Teacher;
             }
 
-            if (decimal.TryParse(teacher, out decimal teachernum))
+            for (int i = 0; i < teacher.Length; i++)
             {
-                Console.WriteLine(ValidationMessages.FormatWrong);
-                goto Teacher;
+                if (teacher[i] >= '0' && teacher[i] <= '9')
+                {
+                    Console.WriteLine(ValidationMessages.FormatWrong);
+                    goto Teacher;
+                }
             }
+
+            for (int i = 0; teacher.Length > i; i++)
+            {
+                if (teacher[i] == ' ')
+                {
+                    Console.WriteLine(ValidationMessages.FormatWrong);
+                    goto Teacher;
+                }
+            }
+            //sorus: bosluq(lar) qoyub ad yazanda amma adin ortasinda bosluq olmayanda FormatWrong verir. Ele elemek lazimdirki vermesin
 
             Console.WriteLine("Enter room:");
             Room: string room = Console.ReadLine();
@@ -151,17 +164,11 @@ namespace CourseApplication.Controller
                 goto Room;
             }
 
-            foreach (var item in groups)
-            {
-                Console.WriteLine($"In {item.Room} studying groups:");
-                Console.WriteLine($"{item.Id}:{item.Name}: {item.Teacher}");
-            }
-
             try
             {
-                if(groups == null)
+                if (groups.Count() == 0)
                 {
-                    throw new NotFoundExceptions("notffound");
+                    throw new NotFoundExceptions("NotFound");
                 }
             }
             catch (NotFoundExceptions ex)
@@ -169,7 +176,61 @@ namespace CourseApplication.Controller
                 Console.WriteLine(ex.Message);
             }
 
-            
+            if (groups != null)
+            {
+                foreach (var item in groups)
+                {
+                    Console.WriteLine($"In {item.Room} studying groups:");
+                    Console.WriteLine($"{item.Id}:{item.Name}: {item.Teacher}");
+                }
+            }   
+        }
+
+        public void GetAllGroupsByTeacher()
+        {
+            Console.WriteLine("Enter teacher:");
+            Teacher: string teacherCheck = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(teacherCheck))
+            {
+                Console.WriteLine(ValidationMessages.Required);
+                goto Teacher;
+            }
+
+            for (int i = 0; i < teacherCheck.Length; i++)
+            {
+                if (teacherCheck[i] >= '0' && teacherCheck[i] <= '9')
+                {
+                    Console.WriteLine(ValidationMessages.FormatWrong);
+                    goto Teacher;
+                }
+            }
+
+            if(int.TryParse(teacherCheck, out int teacher))
+            {
+                Console.WriteLine(ValidationMessages.FormatWrong);
+                goto Teacher;
+            }
+
+            var groups = _groupService.GetAllGroupsByTeacher(teacherCheck);
+
+            foreach (var item in groups)
+            {
+                Console.WriteLine($"{item.Id}:{item.Name}, {item.Room}: {item.Teacher}");
+            }
+
+            try
+            {
+                if(groups.Count() == 0)
+                {
+                    throw new NotFoundExceptions("NotFound");
+                }
+            }
+            catch (NotFoundExceptions ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+
         }
     }
 }
