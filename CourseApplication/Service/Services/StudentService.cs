@@ -1,6 +1,8 @@
 ﻿using Domain.Models;
 using Repository.Data;
+using Repository.Repositories;
 using Repository.Repositories.Interfaces;
+using Service.Services.Helpers.Exceptions;
 using Service.Services.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -14,7 +16,10 @@ namespace Service.Services
     {
         private readonly IStudentRepository _studentRepo;
         private static int _id = 0;
-
+        public StudentService()
+        {
+            _studentRepo = new StudentRepository();
+        }
         public void Create(Student student)
         {
             _id++;
@@ -22,9 +27,19 @@ namespace Service.Services
             _studentRepo.Create(student);
         }
 
-        public void Delete(Student student)
+        public void Delete(int id)
         {
-            throw new NotImplementedException();
+            //AppDbContext<Student>.datas.Remove(student);
+
+            var data = _studentRepo.GetById(id);
+            if (data == null)
+            {
+                throw new NotFoundExceptions("Data not found");
+            }
+            else
+            {
+                _studentRepo.Delete(data);
+            }
         }
 
         public IEnumerable<Student> GetAllStudents()
@@ -34,7 +49,7 @@ namespace Service.Services
 
         public Student GetById(int id)
         {
-            throw new NotImplementedException();
+           return _studentRepo.GetById(id) ?? throw new NotFoundExceptions("NotFound");
         }
 
         public IEnumerable<Student> GetStudentsByGroupId(int id)
@@ -47,9 +62,11 @@ namespace Service.Services
             throw new NotImplementedException();
         }
 
-        public IEnumerable<Student> GetStudentsByNameOrSurname(string fullName)
+        public IEnumerable<Student> GetStudentsByNameOrSurname(string name, string surname)
         {
-            throw new NotImplementedException();
+            name = name.ToLower().Replace(" ", "").Trim();
+            surname = surname.ToLower().Replace(" ", "").Trim();
+            return AppDbContext<Student>.datas.Where(m => m.Name.Trim().ToLower().Replace(" ", "") == name || m.Surname.Trim().ToLower().Replace(" ", "") == surname).ToList() ?? throw new NotFoundExceptions("NotFound");
         }
 
         public void Update(Student student)

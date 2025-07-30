@@ -12,10 +12,10 @@ namespace Service.Services.Interfaces
         void Create(Student student);
         void Update(Student student);
         Student GetById(int id);
-        void Delete(Student student);
+        void Delete(int id);
         IEnumerable<Student> GetStudentsByGroupId(int id);
         IEnumerable<Student> GetStudentsByGroupName(string groupName);
-        IEnumerable<Student> GetStudentsByNameOrSurname(string fullName);
+        IEnumerable<Student> GetStudentsByNameOrSurname(string name, string surname);
         //sorus: full name butov daxil edilsin yoxsa name ayri istesin surname ayri ?
         IEnumerable<Student> GetAllStudents();
     }

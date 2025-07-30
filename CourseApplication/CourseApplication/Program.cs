@@ -46,6 +46,12 @@ while (true)
             case (int)Operations.GetAllStudents:
                 studentcontroller.GetAllStudents();
                 break;
+            case (int)Operations.DeleteStudent:
+                studentcontroller.DeleteStudent();
+                break;
+            case (int)Operations.SearchStudentsByNameOrSurname:
+                studentcontroller.GetStudentsByNameOrSurname();
+                break;
             default:
                 Console.WriteLine("please, enter right operation:");
                 break;
@@ -66,6 +72,6 @@ void Menues()
     Console.WriteLine("| 1 - CreateGroup, 2 - FindById, 3 - Delete, 4 - GetAll, 5 - GetAllGroupsByRoom, 6 - GetAllGroupsByTeacher |");
     Console.WriteLine("------------------------------------------------------------------------------------------------------------");
     Console.WriteLine("| Select one Student operation:                                                                            |");
-    Console.WriteLine("| 7 - Create students, 8 - GetAllStudents                                                                  |");
+    Console.WriteLine("| 7 - Create students, 8 - GetAllStudents, 9 - DeleteStudent, 10 - SearchStudentsByNameOrSurname           |");
     Console.WriteLine("------------------------------------------------------------------------------------------------------------");
 }
