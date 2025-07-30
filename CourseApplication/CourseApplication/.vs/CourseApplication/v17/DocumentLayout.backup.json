@@ -17,9 +17,6 @@
       "AbsoluteMoniker": "D:0:0:{BF343B22-1A3C-43E5-8F55-5DB8A551152F}|..\\Service\\Service.csproj|c:\\users\\user\\desktop\\miniproject\\courseapplication\\service\\services\\studentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BF343B22-1A3C-43E5-8F55-5DB8A551152F}|..\\Service\\Service.csproj|c:\\users\\user\\desktop\\miniproject\\courseapplication\\service\\services\\groupservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{BF343B22-1A3C-43E5-8F55-5DB8A551152F}|..\\Service\\Service.csproj|c:\\users\\user\\desktop\\miniproject\\courseapplication\\service\\services\\interfaces\\istudentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -30,7 +27,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
@@ -38,9 +35,9 @@
               "Title": "Operations.cs",
               "DocumentMoniker": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\Service\\Services\\Helpers\\Enums\\Operations.cs",
               "RelativeDocumentMoniker": "..\\Service\\Services\\Helpers\\Enums\\Operations.cs",
-              "ToolTip": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\Service\\Services\\Helpers\\Enums\\Operations.cs",
-              "RelativeToolTip": "..\\Service\\Services\\Helpers\\Enums\\Operations.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAlAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\Service\\Services\\Helpers\\Enums\\Operations.cs*",
+              "RelativeToolTip": "..\\Service\\Services\\Helpers\\Enums\\Operations.cs*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-07-30T12:50:13.501Z",
               "EditorCaption": ""
@@ -48,25 +45,12 @@
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "GroupService.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\Service\\Services\\GroupService.cs",
-              "RelativeDocumentMoniker": "..\\Service\\Services\\GroupService.cs",
-              "ToolTip": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\Service\\Services\\GroupService.cs",
-              "RelativeToolTip": "..\\Service\\Services\\GroupService.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAApwBcAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-30T11:32:22.828Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
               "Title": "IStudentService.cs",
               "DocumentMoniker": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\Service\\Services\\Interfaces\\IStudentService.cs",
               "RelativeDocumentMoniker": "..\\Service\\Services\\Interfaces\\IStudentService.cs",
               "ToolTip": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\Service\\Services\\Interfaces\\IStudentService.cs",
               "RelativeToolTip": "..\\Service\\Services\\Interfaces\\IStudentService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAABTAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAABHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-07-30T11:13:19.535Z",
               "EditorCaption": ""
@@ -77,9 +61,9 @@
               "Title": "StudentService.cs",
               "DocumentMoniker": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\Service\\Services\\StudentService.cs",
               "RelativeDocumentMoniker": "..\\Service\\Services\\StudentService.cs",
-              "ToolTip": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\Service\\Services\\StudentService.cs",
-              "RelativeToolTip": "..\\Service\\Services\\StudentService.cs",
-              "ViewState": "AgIAADQAAAAAAAAAAAAwwEMAAAAdAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\Service\\Services\\StudentService.cs*",
+              "RelativeToolTip": "..\\Service\\Services\\StudentService.cs*",
+              "ViewState": "AgIAACsAAAAAAAAAAAA2wDUAAAA4AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-07-30T09:45:12.589Z",
               "EditorCaption": ""
@@ -90,9 +74,9 @@
               "Title": "StudentController.cs",
               "DocumentMoniker": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\CourseApplication\\Controller\\StudentController.cs",
               "RelativeDocumentMoniker": "Controller\\StudentController.cs",
-              "ToolTip": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\CourseApplication\\Controller\\StudentController.cs",
-              "RelativeToolTip": "Controller\\StudentController.cs",
-              "ViewState": "AgIAANgAAAAAAAAAAAAuwBQBAAAsAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\CourseApplication\\Controller\\StudentController.cs*",
+              "RelativeToolTip": "Controller\\StudentController.cs*",
+              "ViewState": "AgIAADcBAAAAAAAAAAAAADgBAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-07-29T17:57:40.087Z",
               "EditorCaption": ""
@@ -103,9 +87,9 @@
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\CourseApplication\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\CourseApplication\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAADEAAAAAAAAAAAAwwEoAAACCAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\CourseApplication\\Program.cs*",
+              "RelativeToolTip": "Program.cs*",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAswFEAAACCAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-07-29T17:47:49.435Z",
               "EditorCaption": ""

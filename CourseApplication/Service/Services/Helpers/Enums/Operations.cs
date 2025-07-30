@@ -17,6 +17,8 @@ namespace Service.Services.Helpers.Enums
         CreateStudents,
         GetAllStudents,
         DeleteStudent,
-        SearchStudentsByNameOrSurname
+        SearchStudentsByNameOrSurname,
+        GetStudentsByGroupName,
+        GetStudentsByGroupId
     }
 }

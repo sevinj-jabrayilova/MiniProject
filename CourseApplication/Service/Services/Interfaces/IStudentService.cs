@@ -15,7 +15,7 @@ namespace Service.Services.Interfaces
         void Delete(int id);
         IEnumerable<Student> GetStudentsByGroupId(int id);
         IEnumerable<Student> GetStudentsByGroupName(string groupName);
-        IEnumerable<Student> GetStudentsByNameOrSurname(string name, string surname);
+        IEnumerable<Student> GetStudentsByNameOrSurname(string fullName);
         //sorus: full name butov daxil edilsin yoxsa name ayri istesin surname ayri ?
         IEnumerable<Student> GetAllStudents();
     }

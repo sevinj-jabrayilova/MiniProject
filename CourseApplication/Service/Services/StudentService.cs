@@ -29,8 +29,7 @@ namespace Service.Services
 
         public void Delete(int id)
         {
-            //AppDbContext<Student>.datas.Remove(student);
-
+            //subheli bir sey qalmisdi burda(umumi delete methodunda). Her hali nezerden kecir
             var data = _studentRepo.GetById(id);
             if (data == null)
             {
@@ -54,19 +53,18 @@ namespace Service.Services
 
         public IEnumerable<Student> GetStudentsByGroupId(int id)
         {
-            throw new NotImplementedException();
+            return AppDbContext<Student>.datas.Where(m => m.Group.Id == id) /*?? throw new NotFoundExceptions("NotFound")*/;
         }
 
         public IEnumerable<Student> GetStudentsByGroupName(string groupName)
         {
-            throw new NotImplementedException();
+            return AppDbContext<Student>.datas.Where(m => m.Group.Name.ToLower().Trim().Replace(" ", "") == groupName.ToLower().Trim().Replace(" ", "")).ToList() /*?? throw new NotFoundExceptions("NotFound")*/;
         }
 
-        public IEnumerable<Student> GetStudentsByNameOrSurname(string name, string surname)
+        public IEnumerable<Student> GetStudentsByNameOrSurname(string fullName)
         {
-            name = name.ToLower().Replace(" ", "").Trim();
-            surname = surname.ToLower().Replace(" ", "").Trim();
-            return AppDbContext<Student>.datas.Where(m => m.Name.Trim().ToLower().Replace(" ", "") == name || m.Surname.Trim().ToLower().Replace(" ", "") == surname).ToList() ?? throw new NotFoundExceptions("NotFound");
+            fullName = fullName.ToLower().Replace(" ", "").Trim();
+            return AppDbContext<Student>.datas.Where(m => m.Name.Trim().ToLower().Replace(" ", "") == fullName || m.Surname.Trim().ToLower().Replace(" ", "") == fullName).ToList() /*?? throw new NotFoundExceptions("NotFound")*/;
         }
 
         public void Update(Student student)

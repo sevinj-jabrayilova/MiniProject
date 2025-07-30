@@ -247,34 +247,108 @@ namespace CourseApplication.Controller
 
         public void GetStudentsByNameOrSurname()
         {
-            Console.WriteLine("Enter student name:");
-            Name: string name = Console.ReadLine();
+            Console.WriteLine("Enter student fullName:");
+            FullName: string fullName = Console.ReadLine();
+            var students = _studentService.GetStudentsByNameOrSurname(fullName);
 
-            if (string.IsNullOrWhiteSpace(name))
+            if (string.IsNullOrWhiteSpace(fullName))
             {
                 Console.WriteLine(ValidationMessages.Required);
-                goto Name;
-            }
-
-            Console.WriteLine("Enter student surname:");
-            Surname: string surname = Console.ReadLine();
-
-            if (string.IsNullOrWhiteSpace(surname))
-            {
-                Console.WriteLine(ValidationMessages.Required);
-                goto Surname;
+                goto FullName;
             }
 
             try
             {
-                if(name.Length == 0 && surname.Length == 0)
+                if(students.Count() == 0)
                 {
                     throw new NotFoundExceptions("NotFound");
+                }
+                else
+                {
+                    foreach (var item in students)
+                    {
+                        Console.WriteLine($"{item.Id}: {item.Name} {item.Surname}, {item.Age}: {item.Group.Name}, {item.Email}");
+                    }
                 }
             }
             catch (NotFoundExceptions ex)
             {
                 Console.WriteLine(ex.Message);
+            }
+        }
+
+        public void GetStudentsByGroupName()
+        {
+            Console.WriteLine("Enter search group name:");
+            GroupName: string groupName = Console.ReadLine();
+            var students = _studentService.GetStudentsByGroupName(groupName);
+
+            if (string.IsNullOrWhiteSpace(groupName))
+            {
+                Console.WriteLine(ValidationMessages.Required);
+                goto GroupName;
+            }
+
+            try
+            {
+
+                if(students.Count() > 0)
+                {
+                    foreach (var item in students)
+                    {
+                        Console.WriteLine($"{item.Id}: {item.Name} {item.Surname}, {item.Age}: {item.Group.Name}, {item.Email}");
+                    }
+                }
+                else
+                {
+                    throw new NotFoundExceptions("Notfound");
+                }                
+            }
+            catch (NotFoundExceptions ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }
+
+        public void GetStudentsByGroupId()
+        {
+            //GetAllGroups elave eleki qruplar goz onunde olsun hele id secilsin.
+            //Diger yerlerde hardaki buna ehtiyac varsa elave ele(cedvele salsan daha yaxsi olar)(HAMISINI BITIRENDEN SONRA YAZ!!!!!!!!!!!!)
+            Console.WriteLine("Enter group id:");
+            groupId: string groupIdstr = Console.ReadLine();
+            
+
+            if (string.IsNullOrWhiteSpace(groupIdstr))
+            {
+                Console.WriteLine(ValidationMessages.Required);
+                goto groupId;
+            }
+
+            if(int.TryParse(groupIdstr, out int groupId))
+            {
+                var students = _studentService.GetStudentsByGroupId(groupId);
+
+                foreach (var item in students)
+                {
+                    Console.WriteLine($"{item.Id}: {item.Name} {item.Surname}, {item.Age}: {item.Group.Name}, {item.Email}");
+                }
+
+                try
+                {
+                    if(students.Count() == 0)
+                    {
+                        throw new NotFoundExceptions("NotFound"); 
+                    }
+                }
+                catch (NotFoundExceptions ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+            else
+            {
+                Console.WriteLine(ValidationMessages.FormatWrong);
+                goto groupId;
             }
         }
     }
