@@ -26,9 +26,9 @@ namespace Repository.Repositories
             return AppDbContext<T>.datas.FirstOrDefault(m => m.Id == id);
         }
 
-        public void Update(T data)
+        public void Update(int id)
         {
-            throw new NotImplementedException();
+            AppDbContext<T>.datas.FirstOrDefault(m => m.Id == id);
         }
     }
 }

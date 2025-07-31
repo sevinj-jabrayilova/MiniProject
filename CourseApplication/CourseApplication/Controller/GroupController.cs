@@ -8,6 +8,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace CourseApplication.Controller
 {
@@ -231,6 +233,150 @@ namespace CourseApplication.Controller
                 Console.WriteLine(ex.Message);
             }
 
+        }
+
+        public void Update()
+        {
+            Console.WriteLine("Please, Choose one group ID which you want to change:");
+            GetAll();
+            Id: string idstr = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(idstr))
+            {
+                Console.WriteLine(ValidationMessages.Required);
+                goto Id;
+            }
+
+            if(int.TryParse(idstr, out int id))
+            {
+                Console.WriteLine("Enter new group name:");
+                string newName = Console.ReadLine();
+                var group = _groupService.GetAll();
+
+                if (string.IsNullOrWhiteSpace(newName))
+                {
+                    foreach (var item in group)
+                    {
+                        Console.WriteLine($"group name is: {item.Name}");
+                    }
+                }
+                else
+                {
+                    foreach (var item in group)
+                    {
+                        Console.WriteLine(item.Name == newName);
+                    }
+                }
+
+                Console.WriteLine("Enter new group teacher:");
+                string newTeacher = Console.ReadLine();
+
+
+                if (string.IsNullOrWhiteSpace(newTeacher))
+                {
+                    foreach (var item in group)
+                    {
+                        Console.WriteLine($"group teacher is: {item.Teacher}");
+                    }
+                }
+                else
+                {
+                    foreach (var item in group)
+                    {
+                        Console.WriteLine(item.Teacher == newTeacher);
+                    }
+                }
+
+                Console.WriteLine("Enter new group room:");
+                string newRoom = Console.ReadLine();
+
+                if (string.IsNullOrWhiteSpace(newRoom))
+                {
+                    foreach (var item in group)
+                    {
+                        Console.WriteLine($"group teacher is: {item.Room}");
+                    }
+                }
+                else
+                {
+                    foreach (var item in group)
+                    {
+                        Console.WriteLine(item.Teacher == newRoom);
+                    }
+                }
+
+            }
+            else
+            {
+                Console.WriteLine(ValidationMessages.FormatWrong);
+                goto Id;
+            }
+
+                //Console.WriteLine("Choose the group which you want to change:");
+                //GetAll();
+                //Console.WriteLine("Enter new group name:");
+                //string newName = Console.ReadLine();
+                //var group = _groupService.GetAll();
+
+                //if (string.IsNullOrWhiteSpace(newName))
+                //{
+                //    foreach (var item in group)
+                //    {
+                //        Console.WriteLine($"group name is: {item.Name}");
+                //    }
+                //}
+                //else
+                //{
+                //    foreach (var item in group)
+                //    {
+                //        Console.WriteLine(item.Name == newName);
+                //    }
+                //}
+
+                //Console.WriteLine("Enter new group teacher:");
+                //string newTeacher = Console.ReadLine();
+
+
+                //if (string.IsNullOrWhiteSpace(newTeacher))
+                //{
+                //    foreach (var item in group)
+                //    {
+                //        Console.WriteLine($"group teacher is: {item.Teacher}");
+                //    }
+                //}
+                //else
+                //{
+                //    foreach (var item in group)
+                //    {
+                //        Console.WriteLine(item.Teacher == newTeacher);
+                //    }
+                //}
+
+                //Console.WriteLine("Enter new group room:");
+                //string newRoom = Console.ReadLine();
+
+                //if (string.IsNullOrWhiteSpace(newRoom))
+                //{
+                //    foreach (var item in group)
+                //    {
+                //        Console.WriteLine($"group teacher is: {item.Room}");
+                //    }
+                //}
+                //else
+                //{
+                //    foreach (var item in group)
+                //    {
+                //        Console.WriteLine(item.Teacher == newRoom);
+                //    }
+                //}
+
+                //_groupService.Update();
+                //_groupService.Create(new Group
+                //{
+                //    Name = newName,
+                //    Teacher = newTeacher,
+                //    Room = newRoom
+                //});
+                Console.WriteLine(ValidationMessages.Success);
         }
     }
 }

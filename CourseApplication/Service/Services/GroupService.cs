@@ -44,9 +44,17 @@ namespace Service.Services
             return AppDbContext<Group>.datas.Where(m => m.Teacher == teacher).ToArray();
         }
 
-        public void Update(Group data)
+        public void Update(int id)
         {
-            throw new NotImplementedException();
+            var data = _grouprepository.GetById(id);
+            if (data == null)
+            {
+                throw new NotFoundExceptions("NotFound");
+            }
+            else
+            {
+                _grouprepository.Update(id);
+            }
         }
 
         public void Delete(int id)
@@ -54,7 +62,7 @@ namespace Service.Services
             var data = _grouprepository.GetById(id);
             if (data == null)
             {
-                throw new NotFoundExceptions("Data not found");
+                throw new NotFoundExceptions("NotFound");
             }
             else
             {
