@@ -10,7 +10,7 @@ namespace Repository.Repositories.Interfaces
     public interface IBaseRepository<T> where T : BaseEntity
     {
         void Create(T data);
-        void Update (int id);
+        void Update (T data);
         T GetById (int id);
         void Delete(T data);
     }

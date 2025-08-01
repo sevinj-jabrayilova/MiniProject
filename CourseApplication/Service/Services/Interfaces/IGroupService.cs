@@ -12,7 +12,7 @@ namespace Service.Services.Interfaces
         void Create(Group group);
         IEnumerable<Group> GetAll();
         Group GetById(int id);
-        void Update(int id);
+        void Update(int id, string name, string teacher, string room);
         void Delete(int id);
         IEnumerable<Group> GetAllGroupsByTeacher(string teacher);
         IEnumerable<Group> GetAllGroupsByRoom(string room);

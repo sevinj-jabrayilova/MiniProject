@@ -67,9 +67,9 @@ namespace Service.Services
             return AppDbContext<Student>.datas.Where(m => m.Name.Trim().ToLower().Replace(" ", "") == fullName || m.Surname.Trim().ToLower().Replace(" ", "") == fullName).ToList() /*?? throw new NotFoundExceptions("NotFound")*/;
         }
 
-        public void Update(Student student)
+        public void Update(int id, string name, string teacher, string room)
         {
-            throw new NotImplementedException();
+
         }
     }
 }

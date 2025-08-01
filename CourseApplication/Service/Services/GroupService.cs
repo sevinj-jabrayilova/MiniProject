@@ -44,18 +44,26 @@ namespace Service.Services
             return AppDbContext<Group>.datas.Where(m => m.Teacher == teacher).ToArray();
         }
 
-        public void Update(int id)
+        public void Update(int id, string name, string teacher, string room)
         {
-            var data = _grouprepository.GetById(id);
-            if (data == null)
+            var existingGroup = _grouprepository.GetById(id);
+            if (existingGroup == null)
             {
                 throw new NotFoundExceptions("NotFound");
             }
-            else
+
+
+            var updatedGroup = new Group
             {
-                _grouprepository.Update(id);
-            }
+                Id = id,
+                Name = name.Trim(),
+                Teacher = teacher.Trim(),
+                Room = room.Trim()
+            };
+
+            _grouprepository.Update(updatedGroup);
         }
+
 
         public void Delete(int id)
         {
