@@ -60,7 +60,10 @@ while (true)
                 break;
             case (int)Operations.UpdateGroups:
                 groupcontroller.Update();
-                break;  
+                break;
+            case (int)Operations.UpdateStudents:
+                studentcontroller.UpdateStudent();
+                break;
             default:
                 Console.WriteLine("please, enter right operation:");
                 break;
@@ -82,6 +85,6 @@ void Menues()
     Console.WriteLine("------------------------------------------------------------------------------------------------------------");
     Console.WriteLine("| Select one Student operation:                                                                            |");
     Console.WriteLine("| 7 - Create students, 8 - GetAllStudents, 9 - DeleteStudent, 10 - SearchStudentsByNameOrSurname,          |");
-    Console.WriteLine("| 11 - GetStudentsByGroupName, 12 - GetStudentsByGroupId, 13 - Update Groups                               |");
+    Console.WriteLine("| 11 - GetStudentsByGroupName, 12 - GetStudentsByGroupId, 13 - Update Groups, 14 - update students         |");
     Console.WriteLine("------------------------------------------------------------------------------------------------------------");
 }

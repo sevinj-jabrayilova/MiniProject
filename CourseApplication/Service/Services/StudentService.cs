@@ -6,6 +6,7 @@ using Service.Services.Helpers.Exceptions;
 using Service.Services.Interfaces;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -67,9 +68,26 @@ namespace Service.Services
             return AppDbContext<Student>.datas.Where(m => m.Name.Trim().ToLower().Replace(" ", "") == fullName || m.Surname.Trim().ToLower().Replace(" ", "") == fullName).ToList() /*?? throw new NotFoundExceptions("NotFound")*/;
         }
 
-        public void Update(int id, string name, string teacher, string room)
+        public void Update(int id, string name, string surname, int age, string email, Group group)
         {
+            var existingGroup = _studentRepo.GetById(id);
+            if (existingGroup == null)
+            {
+                throw new NotFoundExceptions("NotFound");
+            }
 
+
+            var updatedStudent = new Student
+            {
+                Id = id,
+                Name = name.Trim(),
+                Surname = surname.Trim(),
+                Age = age,
+                Email = email.Trim(),
+                Group = group,
+            };
+
+            _studentRepo.Update(updatedStudent);
         }
     }
 }

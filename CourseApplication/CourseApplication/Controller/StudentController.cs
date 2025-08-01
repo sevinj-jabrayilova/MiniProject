@@ -172,47 +172,6 @@ namespace CourseApplication.Controller
                 Console.WriteLine(ValidationMessages.FormatWrong);
                 goto GroupId;
             }
-
-            
-
-            //while (true)
-            //{
-            //    Console.WriteLine("Enter group id:");
-            //    string idstr = Console.ReadLine();
-            //    if (string.IsNullOrWhiteSpace(idstr) || !int.TryParse(idstr, out int id))
-            //    {
-            //        Console.WriteLine(ValidationMessages.FormatWrong);
-            //        continue;
-            //    }
-
-            //    try
-            //    {
-            //        var group = _groupService.GetById(id);
-            //        if (group == null)
-            //        {
-            //            Console.WriteLine("Group not found.");
-            //            continue;
-            //        }
-            //        break;
-            //    }
-            //    catch (NotFoundExceptions ex)
-            //    {
-            //        Console.WriteLine(ex.Message);
-            //    }
-            //}
-
-            //_studentService.Create(new Student
-            //{
-            //    Name = name,
-            //    Surname = surname,
-            //    Email = email,
-            //    Age = age,
-            //    Group = new Domain.Models.Group { Id = id}
-            //});
-
-            //Console.WriteLine(ValidationMessages.Success);
-
-
         }
 
         public void DeleteStudent()
@@ -351,5 +310,135 @@ namespace CourseApplication.Controller
                 goto groupId;
             }
         }
+
+        public void UpdateStudent()
+        {
+            
+            var students = _studentService.GetAllStudents();
+
+            if (!students.Any())
+            {
+                Console.WriteLine("Sorry but we have not students");
+                return;
+            }// bunu yazmaq mentiqlidi yoxsa ele try catch - in icinde id onsuz tapilmayanda NotFound cixir, nece yazim
+
+            CorrectId: Console.WriteLine("Please, enter student id which you want to change:");
+            GetAllStudents();
+
+            int id;
+            Student student;
+
+            while (true)
+            {
+                string idStr = Console.ReadLine();
+
+                if (string.IsNullOrWhiteSpace(idStr))
+                {
+                    Console.WriteLine(ValidationMessages.Required);
+                    continue;
+                }
+
+                if (!int.TryParse(idStr, out id))
+                {
+                    Console.WriteLine(ValidationMessages.FormatWrong);
+                    continue;
+                }
+
+                try
+                {
+                    student = _studentService.GetById(id);
+                    break;
+                }
+                catch (NotFoundExceptions ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+            }
+
+            // change student name
+            Console.WriteLine($"Student name: {student.Name}");
+            Console.Write("Enter new student name (you also can required here):");
+            string newName = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(newName))
+            {
+                newName = student.Name;
+            }
+
+            // change student surname
+            Console.WriteLine($"Student surname: {student.Surname}");
+            Console.Write("Enter new student surname (you also can required here): ");
+            string newSurname = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(newSurname))
+            {
+                newSurname = student.Surname;
+            }
+
+            
+            //change student age
+            Console.WriteLine($"student age: {student.Age}");
+            Console.Write("Enter new student age (you also can required here): ");
+            string age = Console.ReadLine();
+            int newAge;
+
+            if (string.IsNullOrWhiteSpace(age))
+            {
+                newAge = student.Age;
+            }
+            else if (!int.TryParse(age, out newAge))
+            {
+                Console.WriteLine(ValidationMessages.FormatWrong);
+                return; 
+            }
+
+
+            //cahnge student email
+            Console.WriteLine($"Student email: {student.Email}");
+            Console.WriteLine("Enter new student email (you also can required here):");
+            string newEmail = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(newEmail))
+            {
+                newEmail = student.Email;
+            }
+
+            //change student group
+            Console.WriteLine($"Student group: {student.Group}");
+            Console.WriteLine("You can see our groups here:");
+            
+            var groups = _groupService.GetAll();
+
+            foreach (var items in groups)
+            {
+                Console.WriteLine(items);
+            }
+
+
+            Console.WriteLine("Enter new student group (you also can required here):");
+            string newGroup = Console.ReadLine();
+
+            Group group;
+
+            if (string.IsNullOrWhiteSpace(newGroup))
+            {
+                group = student.Group;
+            }
+            else
+            {
+                group = _groupService.GetAll()
+                    .FirstOrDefault(g => g.Name.Trim().ToLower() == newGroup.Trim().ToLower());
+
+                if (group == null)
+                {
+                    Console.WriteLine("Group not found.");
+                    return;
+                }
+            }
+
+
+            Console.WriteLine(ValidationMessages.Success);
+        }
+    
     }
 }

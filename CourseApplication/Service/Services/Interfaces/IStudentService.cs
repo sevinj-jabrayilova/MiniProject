@@ -10,7 +10,7 @@ namespace Service.Services.Interfaces
     public interface IStudentService
     {
         void Create(Student student);
-        void Update(int id, string name, string teacher, string room);
+        void Update(int id, string name, string surname, int age, string email, Group group);
         Student GetById(int id);
         void Delete(int id);
         IEnumerable<Student> GetStudentsByGroupId(int id);

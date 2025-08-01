@@ -8,7 +8,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using Group = Domain.Models.Group;
+
+
 
 namespace Service.Services
 {
@@ -24,6 +28,15 @@ namespace Service.Services
 
         public void Create(Group group)
         {
+            group.Name = group.Name?.Trim().ToUpper();
+
+            var pattern = @"^[A-Z]{2}[0-9]{3}$";
+
+            if (!Regex.IsMatch(group.Name, pattern))
+            {
+                throw new ArgumentException("Group name format is incorrect. Example: AB123 (2 letters + 3 digits)");
+            }
+
             _id ++;
             group.Id = _id;
             _grouprepository.Create(group);

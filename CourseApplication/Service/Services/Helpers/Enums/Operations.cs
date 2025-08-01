@@ -20,6 +20,7 @@ namespace Service.Services.Helpers.Enums
         SearchStudentsByNameOrSurname,
         GetStudentsByGroupName,
         GetStudentsByGroupId,
-        UpdateGroups
+        UpdateGroups,
+        UpdateStudents
     }
 }
