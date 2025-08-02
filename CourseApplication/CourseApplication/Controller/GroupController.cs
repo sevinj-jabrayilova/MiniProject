@@ -12,6 +12,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using static System.Runtime.InteropServices.JavaScript.JSType;
+using Group = Domain.Models.Group;
 
 namespace CourseApplication.Controller
 {
@@ -35,38 +36,41 @@ namespace CourseApplication.Controller
                 goto Name;
             }
 
+            name = name.Trim();
+
+
+
+            string teacherName;
+            Console.WriteLine("Enter teacher name:");
+
+            TeacherName: teacherName = Console.ReadLine();
+
+                if (string.IsNullOrWhiteSpace(teacherName))
+                {
+                    Console.WriteLine(ValidationMessages.Required);
+                    goto TeacherName;
+                }
+
+                teacherName = teacherName.Trim();
+
+                if (teacherName.Contains(" "))
+                {
+                    Console.WriteLine(ValidationMessages.FormatWrong);
+                    goto TeacherName;
+                }
+
+                var teacherRegex = new Regex(@"[^a-zA-Z]"); 
+                if (teacherRegex.IsMatch(teacherName))
+                {
+                    Console.WriteLine(ValidationMessages.FormatWrong);
+                    goto TeacherName;
+                }
             
-
-            Console.WriteLine("Enter teacher:");
-            Teacher: string teacher = Console.ReadLine();
-
-            if (string.IsNullOrWhiteSpace(teacher))
-            {
-                Console.WriteLine(ValidationMessages.Required);
-                goto Teacher;
-            }
-
-            for (int i = 0; i < teacher.Length; i++)
-            {
-                if (teacher[i] >= '0' && teacher[i] <= '9')
-                {
-                    Console.WriteLine(ValidationMessages.FormatWrong);
-                    goto Teacher;
-                }
-            }
-
-            for (int i = 0; teacher.Length > i; i++)
-            {
-                if (teacher[i] == ' ')
-                {
-                    Console.WriteLine(ValidationMessages.FormatWrong);
-                    goto Teacher;
-                }
-            }
-            //sorus: bosluq(lar) qoyub ad yazanda amma adin ortasinda bosluq olmayanda FormatWrong verir. Ele elemek lazimdirki vermesin
 
             Console.WriteLine("Enter room:");
             Room: string room = Console.ReadLine();
+
+            room = room.Trim();
 
             if (string.IsNullOrWhiteSpace(room))
             {
@@ -77,7 +81,7 @@ namespace CourseApplication.Controller
             _groupService.Create(new Domain.Models.Group
             {
                 Name = name.Trim(),
-                Teacher = teacher.Trim(),
+                Teacher = teacherName.Trim(),
                 Room = room.Trim()
             });
             Console.WriteLine(ValidationMessages.Success);
@@ -86,6 +90,13 @@ namespace CourseApplication.Controller
 
         public void GetById()
         {
+            var datas = _groupService.GetAll();
+            if(datas.Count() ==  0)
+            {
+                Console.WriteLine("Sorry but we have no groups");
+                return;
+            }
+
             Console.WriteLine("Enter group id:");
             Id: string idstr = Console.ReadLine();
             try
@@ -118,7 +129,15 @@ namespace CourseApplication.Controller
 
         public void Delete()
         {
+            var datas = _groupService.GetAll();
+            if(datas.Count() == 0)
+            {
+                Console.WriteLine("Sorry but we have no groups");
+                return;
+            }
+
             Console.WriteLine("Enter group id:");
+            GetAll();
             Id: string idstr = Console.ReadLine();
 
             try
@@ -151,6 +170,12 @@ namespace CourseApplication.Controller
         {
             var group = _groupService.GetAll();
 
+            if(group.Count() == 0)
+            {
+                Console.WriteLine("Sorry but we have no groups");
+                return;
+            }
+
             foreach (var item in group)
             {
                 Console.WriteLine($"{item.Id}:{item.Name}, {item.Room}: {item.Teacher}");
@@ -159,6 +184,13 @@ namespace CourseApplication.Controller
 
         public void GetAllGroupsByRoom()
         {
+            var group = _groupService.GetAll();
+            if( group.Count() == 0)
+            {
+                Console.WriteLine("sorry but we have no groups");
+                return;
+            }
+
             Console.WriteLine("Enter room:");
             Room: string room = Console.ReadLine();
 
@@ -194,6 +226,13 @@ namespace CourseApplication.Controller
 
         public void GetAllGroupsByTeacher()
         {
+            var datas = _groupService.GetAll();
+            if (datas.Count() == 0)
+            {
+                Console.WriteLine("Sorry but we have no groups");
+                return;
+            }
+
             Console.WriteLine("Enter teacher:");
             Teacher: string teacherCheck = Console.ReadLine();
 
@@ -240,15 +279,8 @@ namespace CourseApplication.Controller
         }
         public void Update()
         {
-            CorrectId: Console.WriteLine("Please, enter group id which you want to change:");
-            var groups = _groupService.GetAll();
-
-            if (!groups.Any())
-            {
-                Console.WriteLine("Sorry but we have not groups");
-                return; 
-            }
-
+        CorrectId: Console.WriteLine("Please, enter group id which you want to change:");
+            GetAll();
 
             int id;
             Domain.Models.Group group;
@@ -277,6 +309,7 @@ namespace CourseApplication.Controller
                 catch (NotFoundExceptions ex)
                 {
                     Console.WriteLine(ex.Message);
+                    goto CorrectId;
                 }
             }
 

@@ -3,6 +3,7 @@ using Service.Services;
 using Service.Services.Helpers.Constants;
 using Service.Services.Helpers.Exceptions;
 using Service.Services.Interfaces;
+using System.Xml.Linq;
 
 namespace CourseApplication.Controller
 {
@@ -34,6 +35,13 @@ namespace CourseApplication.Controller
 
         public void CreateStudent()
         {
+            var datas = _groupService.GetAll();
+            if(datas.Count() == 0)
+            {
+                Console.WriteLine("Sorry but we have any groups");
+                return;
+            }
+
             Console.WriteLine("Enter student name:");
             Name: string name = Console.ReadLine();
 
@@ -100,6 +108,12 @@ namespace CourseApplication.Controller
                 Console.WriteLine(ValidationMessages.FormatWrong);
                 goto Age;
             }
+            
+            if(age > 50 || age < 16)
+            {
+                Console.WriteLine("we can not accept this student");
+                goto Age;
+            }
 
             char[] wrongElementsAge = [' ', '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '_', '=', '+', '~', '~', '<', '>', ',', '.', '/', '?', ';', ':', '"', '{', '}', '[', ']', '"'];
             if (agestr.Any(m => wrongElementsAge.Contains(m)))
@@ -135,7 +149,7 @@ namespace CourseApplication.Controller
 
             char[] wrongElementsEmail = [' ', '#', '$', '%', '^', '&', '*', '(', ')', '=', '~', '<', '>', ',', '/', '?', ';', ':', '"', '{', '}', '[', ']'];
 
-            if (agestr.Any(m => wrongElementsEmail.Contains(m)))
+            if (email.Any(m => wrongElementsEmail.Contains(m)))
             {
                 Console.WriteLine(ValidationMessages.FormatWrong);
                 goto Email;
@@ -176,6 +190,16 @@ namespace CourseApplication.Controller
 
         public void DeleteStudent()
         {
+            var datas = _studentService.GetAllStudents();
+
+            if(datas.Count() == 0)
+            {
+                Console.WriteLine("Sorry but we have no students");
+                return;
+            }
+
+            GetAllStudents();
+
             Console.WriteLine("Enter student id:");
             Id: string idstr = Console.ReadLine();
 
@@ -206,6 +230,14 @@ namespace CourseApplication.Controller
 
         public void GetStudentsByNameOrSurname()
         {
+            var datas = _studentService.GetAllStudents();
+
+            if (datas.Count() == 0)
+            {
+                Console.WriteLine("Sorry but we have no students");
+                return;
+            }
+
             Console.WriteLine("Enter student fullName:");
             FullName: string fullName = Console.ReadLine();
             var students = _studentService.GetStudentsByNameOrSurname(fullName);
@@ -238,6 +270,14 @@ namespace CourseApplication.Controller
 
         public void GetStudentsByGroupName()
         {
+            var datas = _studentService.GetAllStudents();
+
+            if (datas.Count() == 0)
+            {
+                Console.WriteLine("Sorry but we have no students");
+                return;
+            }
+
             Console.WriteLine("Enter search group name:");
             GroupName: string groupName = Console.ReadLine();
             var students = _studentService.GetStudentsByGroupName(groupName);
@@ -271,8 +311,16 @@ namespace CourseApplication.Controller
 
         public void GetStudentsByGroupId()
         {
-            //GetAllGroups elave eleki qruplar goz onunde olsun hele id secilsin.
-            //Diger yerlerde hardaki buna ehtiyac varsa elave ele(cedvele salsan daha yaxsi olar)(HAMISINI BITIRENDEN SONRA YAZ!!!!!!!!!!!!)
+            var datas = _studentService.GetAllStudents();
+
+            if (datas.Count() == 0)
+            {
+                Console.WriteLine("Sorry but we have no groups");
+                return;
+            }
+
+            _groupService.GetAll();
+
             Console.WriteLine("Enter group id:");
             groupId: string groupIdstr = Console.ReadLine();
             
@@ -297,6 +345,7 @@ namespace CourseApplication.Controller
                     if(students.Count() == 0)
                     {
                         throw new NotFoundExceptions("NotFound"); 
+                        //studentim yoxdu bu id li qrupda
                     }
                 }
                 catch (NotFoundExceptions ex)
@@ -313,14 +362,15 @@ namespace CourseApplication.Controller
 
         public void UpdateStudent()
         {
-            
-            var students = _studentService.GetAllStudents();
+            var datas = _studentService.GetAllStudents();
 
-            if (!students.Any())
+            if (datas.Count() == 0)
             {
-                Console.WriteLine("Sorry but we have not students");
+                Console.WriteLine("Sorry but we have no students");
                 return;
-            }// bunu yazmaq mentiqlidi yoxsa ele try catch - in icinde id onsuz tapilmayanda NotFound cixir, nece yazim
+            }
+
+           // bunu yazmaq mentiqlidi yoxsa ele try catch - in icinde id onsuz tapilmayanda NotFound cixir, nece yazim
 
             CorrectId: Console.WriteLine("Please, enter student id which you want to change:");
             GetAllStudents();
@@ -358,28 +408,60 @@ namespace CourseApplication.Controller
             // change student name
             Console.WriteLine($"Student name: {student.Name}");
             Console.Write("Enter new student name (you also can required here):");
-            string newName = Console.ReadLine();
+            Name: string newName = Console.ReadLine();
 
             if (string.IsNullOrWhiteSpace(newName))
             {
                 newName = student.Name;
             }
 
+            for (int i = 0; newName.Length > i; i++)
+            {
+                if (newName[i] >= '0' && newName[i] <= '9')
+                {
+                    Console.WriteLine(ValidationMessages.FormatWrong);
+                    goto Name;
+                }
+            }
+
+            char[] wrongElementsName = [' ', '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '_', '=', '+', '~', '~', '<', '>', ',', '.', '/', '?', ';', ':', '"', '{', '}', '[', ']', '"'];
+            if (newName.Any(m => wrongElementsName.Contains(m)))
+            {
+                Console.WriteLine(ValidationMessages.FormatWrong);
+                goto Name;
+            }
+
             // change student surname
             Console.WriteLine($"Student surname: {student.Surname}");
             Console.Write("Enter new student surname (you also can required here): ");
-            string newSurname = Console.ReadLine();
+            Surname: string newSurname = Console.ReadLine();
 
             if (string.IsNullOrWhiteSpace(newSurname))
             {
                 newSurname = student.Surname;
             }
 
-            
+            for (int i = 0; newSurname.Length > i; i++)
+            {
+                if (newSurname[i] >= '0' && newSurname[i] <= '9')
+                {
+                    Console.WriteLine(ValidationMessages.FormatWrong);
+                    goto Surname;
+                }
+            }
+
+            char[] wrongElementsSurname = [' ', '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '_', '=', '+', '~', '~', '<', '>', ',', '.', '/', '?', ';', ':', '"', '{', '}', '[', ']', '"'];
+            if (newSurname.Any(m => wrongElementsSurname.Contains(m)))
+            {
+                Console.WriteLine(ValidationMessages.FormatWrong);
+                goto Surname;
+            }
+
+
             //change student age
             Console.WriteLine($"student age: {student.Age}");
             Console.Write("Enter new student age (you also can required here): ");
-            string age = Console.ReadLine();
+            Age: string age = Console.ReadLine();
             int newAge;
 
             if (string.IsNullOrWhiteSpace(age))
@@ -389,34 +471,63 @@ namespace CourseApplication.Controller
             else if (!int.TryParse(age, out newAge))
             {
                 Console.WriteLine(ValidationMessages.FormatWrong);
-                return; 
+                goto Age;
             }
 
+            if(newAge > 50 || newAge < 16)
+            {
+                Console.WriteLine("We can not accept this age student");
+                return;
+            }
 
+            
             //cahnge student email
             Console.WriteLine($"Student email: {student.Email}");
             Console.WriteLine("Enter new student email (you also can required here):");
-            string newEmail = Console.ReadLine();
+            Email: string newEmail = Console.ReadLine();
 
             if (string.IsNullOrWhiteSpace(newEmail))
             {
                 newEmail = student.Email;
             }
 
+            int count = 0;
+
+            for (int i = 0; newEmail.Length > i; i++)
+            {
+                if (newEmail[i] == '@')
+                {
+                    count++;
+                    break;
+                }
+            }
+            if (count != 1)
+            {
+                Console.WriteLine(ValidationMessages.FormatWrong);
+                goto Email;
+            }
+
+            char[] wrongElementsEmail = [' ', '#', '$', '%', '^', '&', '*', '(', ')', '=', '~', '<', '>', ',', '/', '?', ';', ':', '"', '{', '}', '[', ']'];
+
+            if (newEmail.Any(m => wrongElementsEmail.Contains(m)))
+            {
+                Console.WriteLine(ValidationMessages.FormatWrong);
+                goto Email;
+            }
+
             //change student group
-            Console.WriteLine($"Student group: {student.Group}");
+            Console.WriteLine($"Student group: {student.Group.Id}: {student.Group.Name}");
             Console.WriteLine("You can see our groups here:");
             
             var groups = _groupService.GetAll();
 
-            foreach (var items in groups)
+            foreach (var item in groups)
             {
-                Console.WriteLine(items);
+                Console.WriteLine($"{item.Id}:{item.Name}, {item.Room}: {item.Teacher}");
             }
 
-
-            Console.WriteLine("Enter new student group (you also can required here):");
-            string newGroup = Console.ReadLine();
+            Console.WriteLine("Enter new student group id (you also can required here):");
+            NewGroup: string newGroup = Console.ReadLine();
 
             Group group;
 
@@ -424,10 +535,10 @@ namespace CourseApplication.Controller
             {
                 group = student.Group;
             }
-            else
+            else if (int.TryParse(newGroup, out int rightGroup))
             {
-                group = _groupService.GetAll()
-                    .FirstOrDefault(g => g.Name.Trim().ToLower() == newGroup.Trim().ToLower());
+                group = _groupService.GetById(rightGroup);
+                
 
                 if (group == null)
                 {
@@ -435,7 +546,12 @@ namespace CourseApplication.Controller
                     return;
                 }
             }
-
+            else
+            {
+                
+                Console.WriteLine(ValidationMessages.FormatWrong);
+                goto NewGroup;
+            }
 
             Console.WriteLine(ValidationMessages.Success);
         }

@@ -30,7 +30,6 @@ namespace Service.Services
 
         public void Delete(int id)
         {
-            //subheli bir sey qalmisdi burda(umumi delete methodunda). Her hali nezerden kecir
             var data = _studentRepo.GetById(id);
             if (data == null)
             {
@@ -64,8 +63,20 @@ namespace Service.Services
 
         public IEnumerable<Student> GetStudentsByNameOrSurname(string fullName)
         {
+        //    fullName = fullName.ToLower().Replace(" ", "").Trim();
+        //    return AppDbContext<Student>.datas.Where(m => m.Name.Trim().ToLower().Replace(" ", "").Contains(fullName) == fullName 
+        //    || m.Surname.Trim().ToLower().Replace(" ", "").Contains(fullName) == fullName).ToList() /*?? throw new NotFoundExceptions("NotFound")*/;
+
+
             fullName = fullName.ToLower().Replace(" ", "").Trim();
-            return AppDbContext<Student>.datas.Where(m => m.Name.Trim().ToLower().Replace(" ", "") == fullName || m.Surname.Trim().ToLower().Replace(" ", "") == fullName).ToList() /*?? throw new NotFoundExceptions("NotFound")*/;
+
+            return AppDbContext<Student>.datas
+
+                .Where(m =>
+            (m.Name.Trim().ToLower().Replace(" ", "").Contains(fullName)) ||
+            (m.Surname.Trim().ToLower().Replace(" ", "").Contains(fullName)) ||
+            (m.Name.Trim().ToLower().Replace(" ", "") + m.Surname.Trim().ToLower().Replace(" ", "") == fullName)).ToList();
+
         }
 
         public void Update(int id, string name, string surname, int age, string email, Group group)

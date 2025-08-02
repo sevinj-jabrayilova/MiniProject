@@ -3,15 +3,19 @@
   "WorkspaceRootPath": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\CourseApplication\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{BF343B22-1A3C-43E5-8F55-5DB8A551152F}|..\\Service\\Service.csproj|c:\\users\\user\\desktop\\miniproject\\courseapplication\\service\\services\\groupservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{BF343B22-1A3C-43E5-8F55-5DB8A551152F}|..\\Service\\Service.csproj|c:\\users\\user\\desktop\\miniproject\\courseapplication\\service\\services\\studentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{45685247-B5E5-4450-A7DC-0C6CE9162756}|CourseApplication.csproj|c:\\users\\user\\desktop\\miniproject\\courseapplication\\courseapplication\\controller\\groupcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{45685247-B5E5-4450-A7DC-0C6CE9162756}|CourseApplication.csproj|solutionrelative:controller\\groupcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{45685247-B5E5-4450-A7DC-0C6CE9162756}|CourseApplication.csproj|c:\\users\\user\\desktop\\miniproject\\courseapplication\\courseapplication\\controller\\studentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45685247-B5E5-4450-A7DC-0C6CE9162756}|CourseApplication.csproj|solutionrelative:controller\\studentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{45685247-B5E5-4450-A7DC-0C6CE9162756}|CourseApplication.csproj|c:\\users\\user\\desktop\\miniproject\\courseapplication\\courseapplication\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{45685247-B5E5-4450-A7DC-0C6CE9162756}|CourseApplication.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{45685247-B5E5-4450-A7DC-0C6CE9162756}|CourseApplication.csproj|c:\\users\\user\\desktop\\miniproject\\courseapplication\\courseapplication\\controller\\groupcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45685247-B5E5-4450-A7DC-0C6CE9162756}|CourseApplication.csproj|solutionrelative:controller\\groupcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -25,28 +29,41 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "GroupController.cs",
               "DocumentMoniker": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\CourseApplication\\Controller\\GroupController.cs",
               "RelativeDocumentMoniker": "Controller\\GroupController.cs",
               "ToolTip": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\CourseApplication\\Controller\\GroupController.cs",
               "RelativeToolTip": "Controller\\GroupController.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAwwEwAAAAzAAAAAAAAAA==",
+              "ViewState": "AgIAAKcAAAAAAAAAAAAAwLYAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-01T18:48:29.883Z",
+              "WhenOpened": "2025-08-02T13:53:57.805Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "GroupService.cs",
-              "DocumentMoniker": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\Service\\Services\\GroupService.cs",
-              "RelativeDocumentMoniker": "..\\Service\\Services\\GroupService.cs",
-              "ToolTip": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\Service\\Services\\GroupService.cs",
-              "RelativeToolTip": "..\\Service\\Services\\GroupService.cs",
-              "ViewState": "AgIAABcAAAAAAAAAAAAAwCkAAAArAAAAAAAAAA==",
+              "Title": "StudentService.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\Service\\Services\\StudentService.cs",
+              "RelativeDocumentMoniker": "..\\Service\\Services\\StudentService.cs",
+              "ToolTip": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\Service\\Services\\StudentService.cs",
+              "RelativeToolTip": "..\\Service\\Services\\StudentService.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAAAYwE0AAAB6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-01T18:48:21.665Z",
+              "WhenOpened": "2025-08-02T13:46:16.656Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "StudentController.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\CourseApplication\\Controller\\StudentController.cs",
+              "RelativeDocumentMoniker": "Controller\\StudentController.cs",
+              "ToolTip": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\CourseApplication\\Controller\\StudentController.cs",
+              "RelativeToolTip": "Controller\\StudentController.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAiwAwBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-02T13:46:09.144Z",
               "EditorCaption": ""
             },
             {
@@ -57,7 +74,7 @@
               "RelativeDocumentMoniker": "Program.cs",
               "ToolTip": "C:\\Users\\User\\Desktop\\MiniProject\\CourseApplication\\CourseApplication\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAAAFcAAAB5AAAAAAAAAA==",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAFcAAAB5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-07-29T17:47:49.435Z",
               "EditorCaption": ""
