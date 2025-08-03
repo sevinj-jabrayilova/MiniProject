@@ -90,10 +90,11 @@ void Menues()
     Console.WriteLine("------------------------------------------------------------------------------------------------------------");
     Console.WriteLine("| Selecet one group operation:                                                                             |");
     Console.WriteLine("| 1 - CreateGroup, 2 - FindById, 3 - Delete, 4 - GetAll, 5 - GetAllGroupsByRoom, 6 - GetAllGroupsByTeacher |");
+    Console.WriteLine("| 13 - Update groups                                                                                       |");
     Console.WriteLine("------------------------------------------------------------------------------------------------------------");
     Console.WriteLine("| Select one Student operation:                                                                            |");
     Console.WriteLine("| 7 - Create students, 8 - GetAllStudents, 9 - DeleteStudent, 10 - SearchStudentsByNameOrSurname,          |");
-    Console.WriteLine("| 11 - GetStudentsByGroupName, 12 - GetStudentsByGroupId, 13 - Update Groups, 14 - update students         |");
+    Console.WriteLine("| 11 - GetStudentsByGroupName, 12 - GetStudentsByGroupId, 14 - update students                             |");
     Console.WriteLine("------------------------------------------------------------------------------------------------------------");
 
 

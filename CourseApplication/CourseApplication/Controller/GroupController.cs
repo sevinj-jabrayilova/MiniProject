@@ -396,9 +396,20 @@ namespace CourseApplication.Controller
         }
         public void Update()
         {
+            var datas = _groupService.GetAll();
+
+            if (datas.Count() == 0)
+            {
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.WriteLine("Sorry but we have no groups");
+                Console.ResetColor();
+                return;
+            }
+
             Console.ForegroundColor = ConsoleColor.Yellow;
         CorrectId: Console.WriteLine("Please, enter group id which you want to change:");
             Console.ResetColor();
+            
             GetAll();
 
             int id;
