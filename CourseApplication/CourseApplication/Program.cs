@@ -15,7 +15,9 @@ while (true)
 
     if (string.IsNullOrWhiteSpace(operationstr))
     {
+        Console.ForegroundColor = ConsoleColor.Red;
         Console.WriteLine(ValidationMessages.Required);
+        Console.ResetColor();
     }
 
     else if(int.TryParse(operationstr, out int operation))
@@ -65,20 +67,26 @@ while (true)
                 studentcontroller.UpdateStudent();
                 break;
             default:
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine("please, enter right operation:");
+                Console.ResetColor();
                 break;
         }
 
     }
     else
     {
+        Console.ForegroundColor = ConsoleColor.Red;
         Console.WriteLine(ValidationMessages.FormatWrong);
+        Console.ResetColor();
         goto Operation;
     }
 }
 
 void Menues()
 {
+    Console.ForegroundColor = ConsoleColor.Yellow;
+
     Console.WriteLine("------------------------------------------------------------------------------------------------------------");
     Console.WriteLine("| Selecet one group operation:                                                                             |");
     Console.WriteLine("| 1 - CreateGroup, 2 - FindById, 3 - Delete, 4 - GetAll, 5 - GetAllGroupsByRoom, 6 - GetAllGroupsByTeacher |");
@@ -87,4 +95,7 @@ void Menues()
     Console.WriteLine("| 7 - Create students, 8 - GetAllStudents, 9 - DeleteStudent, 10 - SearchStudentsByNameOrSurname,          |");
     Console.WriteLine("| 11 - GetStudentsByGroupName, 12 - GetStudentsByGroupId, 13 - Update Groups, 14 - update students         |");
     Console.WriteLine("------------------------------------------------------------------------------------------------------------");
+
+
+    Console.ResetColor();
 }

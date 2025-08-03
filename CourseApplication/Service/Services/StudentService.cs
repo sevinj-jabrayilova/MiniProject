@@ -53,21 +53,16 @@ namespace Service.Services
 
         public IEnumerable<Student> GetStudentsByGroupId(int id)
         {
-            return AppDbContext<Student>.datas.Where(m => m.Group.Id == id) /*?? throw new NotFoundExceptions("NotFound")*/;
+            return AppDbContext<Student>.datas.Where(m => m.Group.Id == id);
         }
 
         public IEnumerable<Student> GetStudentsByGroupName(string groupName)
         {
-            return AppDbContext<Student>.datas.Where(m => m.Group.Name.ToLower().Trim().Replace(" ", "") == groupName.ToLower().Trim().Replace(" ", "")).ToList() /*?? throw new NotFoundExceptions("NotFound")*/;
+            return AppDbContext<Student>.datas.Where(m => m.Group.Name.ToLower().Trim().Replace(" ", "") == groupName.ToLower().Trim().Replace(" ", "")).ToList();
         }
 
         public IEnumerable<Student> GetStudentsByNameOrSurname(string fullName)
         {
-        //    fullName = fullName.ToLower().Replace(" ", "").Trim();
-        //    return AppDbContext<Student>.datas.Where(m => m.Name.Trim().ToLower().Replace(" ", "").Contains(fullName) == fullName 
-        //    || m.Surname.Trim().ToLower().Replace(" ", "").Contains(fullName) == fullName).ToList() /*?? throw new NotFoundExceptions("NotFound")*/;
-
-
             fullName = fullName.ToLower().Replace(" ", "").Trim();
 
             return AppDbContext<Student>.datas

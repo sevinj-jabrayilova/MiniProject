@@ -24,7 +24,9 @@ namespace CourseApplication.Controller
             var students = _studentService.GetAllStudents();
             if (students.Count() == 0)
             {
+                Console.ForegroundColor = ConsoleColor.Yellow;
                 Console.WriteLine("Not found any student");
+                Console.ResetColor();
             }
 
             foreach (var item in students)
@@ -38,7 +40,9 @@ namespace CourseApplication.Controller
             var datas = _groupService.GetAll();
             if(datas.Count() == 0)
             {
+                Console.ForegroundColor = ConsoleColor.Yellow;
                 Console.WriteLine("Sorry but we have any groups");
+                Console.ResetColor();
                 return;
             }
 
@@ -47,7 +51,9 @@ namespace CourseApplication.Controller
 
             if (string.IsNullOrWhiteSpace(name))
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.Required);
+                Console.ResetColor();
                 goto Name;
             }
 
@@ -55,7 +61,9 @@ namespace CourseApplication.Controller
             {
                 if (name[i] >= '0' && name[i] <= '9')
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine(ValidationMessages.FormatWrong);
+                    Console.ResetColor();
                     goto Name;
                 }
             }
@@ -63,7 +71,9 @@ namespace CourseApplication.Controller
             char[] wrongElementsName = [' ', '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '_', '=', '+', '~', '~', '<', '>', ',', '.', '/', '?', ';', ':', '"', '{', '}', '[', ']', '"'];
             if (name.Any(m => wrongElementsName.Contains(m)))
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.FormatWrong);
+                Console.ResetColor();
                 goto Name;
             }
 
@@ -73,7 +83,9 @@ namespace CourseApplication.Controller
 
             if (string.IsNullOrWhiteSpace(surname))
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.Required);
+                Console.ResetColor();
                 goto Surname;
             }
 
@@ -81,7 +93,9 @@ namespace CourseApplication.Controller
             {
                 if (surname[i] >= '0' && surname[i] <= '9')
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine(ValidationMessages.FormatWrong);
+                    Console.ResetColor();
                     goto Surname;
                 }
             }
@@ -89,7 +103,9 @@ namespace CourseApplication.Controller
             char[] wrongElementsSurname = [' ', '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '_', '=', '+', '~', '~', '<', '>', ',', '.', '/', '?', ';', ':', '"', '{', '}', '[',']', '"'];
             if (surname.Any(m => wrongElementsSurname.Contains(m)))
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.FormatWrong);
+                Console.ResetColor();
                 goto Surname;
             }
 
@@ -99,13 +115,17 @@ namespace CourseApplication.Controller
 
             if (string.IsNullOrWhiteSpace(agestr))
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.Required);
+                Console.ResetColor();
                 goto Age;
             }
 
             if (int.TryParse(agestr, out int age) != true)
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.FormatWrong);
+                Console.ResetColor();
                 goto Age;
             }
             
@@ -118,7 +138,9 @@ namespace CourseApplication.Controller
             char[] wrongElementsAge = [' ', '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '_', '=', '+', '~', '~', '<', '>', ',', '.', '/', '?', ';', ':', '"', '{', '}', '[', ']', '"'];
             if (agestr.Any(m => wrongElementsAge.Contains(m)))
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.FormatWrong);
+                Console.ResetColor();
                 goto Age;
             }
 
@@ -127,7 +149,9 @@ namespace CourseApplication.Controller
 
             if (string.IsNullOrWhiteSpace (email))
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.Required);
+                Console.ResetColor();
                 goto Email;
             }
 
@@ -143,7 +167,9 @@ namespace CourseApplication.Controller
             }
             if (count != 1)
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.FormatWrong);
+                Console.ResetColor();
                 goto Email;
             }
 
@@ -151,11 +177,15 @@ namespace CourseApplication.Controller
 
             if (email.Any(m => wrongElementsEmail.Contains(m)))
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.FormatWrong);
+                Console.ResetColor();
                 goto Email;
             }
 
+            Console.ForegroundColor = ConsoleColor.Yellow;
             Console.WriteLine("Select one group id which you wanna study:");
+            Console.ResetColor();
             var groups = _groupService.GetAll();
 
             foreach (var item in groups)
@@ -170,10 +200,11 @@ namespace CourseApplication.Controller
             {
                 try
                 {
-                    //eger hecbir grup yoxdursa notfound. En azi bir qrup varsa ve sehv secdise Please correct sec yazilsin.
                     var response = _groupService.GetById(id);
                     _studentService.Create(new Student { Name = name, Email = email, Surname = surname, Age = age, Group = response });
+                    Console.ForegroundColor = ConsoleColor.Green;
                     Console.WriteLine(ValidationMessages.Success);
+                    Console.ResetColor();
                 }
                 catch (NotFoundExceptions ex)
                 {
@@ -183,7 +214,9 @@ namespace CourseApplication.Controller
             }
             else
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.FormatWrong);
+                Console.ResetColor();
                 goto GroupId;
             }
         }
@@ -194,7 +227,9 @@ namespace CourseApplication.Controller
 
             if(datas.Count() == 0)
             {
+                Console.ForegroundColor = ConsoleColor.Yellow;
                 Console.WriteLine("Sorry but we have no students");
+                Console.ResetColor();
                 return;
             }
 
@@ -207,18 +242,24 @@ namespace CourseApplication.Controller
             {
                 if (string.IsNullOrWhiteSpace(idstr))
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine(ValidationMessages.Required);
+                    Console.ResetColor();
                     goto Id;
                 }
 
                 if (int.TryParse(idstr,out int id))
                 {
                     _studentService.Delete(id);
+                    Console.ForegroundColor = ConsoleColor.Green;
                     Console.WriteLine(ValidationMessages.Success);
+                    Console.ResetColor();
                 }
                 else
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine(ValidationMessages.FormatWrong);
+                    Console.ResetColor();
                     goto Id;
                 }
             }
@@ -234,7 +275,9 @@ namespace CourseApplication.Controller
 
             if (datas.Count() == 0)
             {
+                Console.ForegroundColor = ConsoleColor.Yellow;
                 Console.WriteLine("Sorry but we have no students");
+                Console.ResetColor();
                 return;
             }
 
@@ -244,7 +287,9 @@ namespace CourseApplication.Controller
 
             if (string.IsNullOrWhiteSpace(fullName))
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.Required);
+                Console.ResetColor();
                 goto FullName;
             }
 
@@ -274,7 +319,9 @@ namespace CourseApplication.Controller
 
             if (datas.Count() == 0)
             {
+                Console.ForegroundColor = ConsoleColor.Yellow;
                 Console.WriteLine("Sorry but we have no students");
+                Console.ResetColor();
                 return;
             }
 
@@ -284,7 +331,9 @@ namespace CourseApplication.Controller
 
             if (string.IsNullOrWhiteSpace(groupName))
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.Required);
+                Console.ResetColor();
                 goto GroupName;
             }
 
@@ -315,7 +364,9 @@ namespace CourseApplication.Controller
 
             if (datas.Count() == 0)
             {
+                Console.ForegroundColor = ConsoleColor.Yellow;
                 Console.WriteLine("Sorry but we have no groups");
+                Console.ResetColor();
                 return;
             }
 
@@ -327,7 +378,9 @@ namespace CourseApplication.Controller
 
             if (string.IsNullOrWhiteSpace(groupIdstr))
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.Required);
+                Console.ResetColor();
                 goto groupId;
             }
 
@@ -345,7 +398,6 @@ namespace CourseApplication.Controller
                     if(students.Count() == 0)
                     {
                         throw new NotFoundExceptions("NotFound"); 
-                        //studentim yoxdu bu id li qrupda
                     }
                 }
                 catch (NotFoundExceptions ex)
@@ -355,7 +407,9 @@ namespace CourseApplication.Controller
             }
             else
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.FormatWrong);
+                Console.ResetColor();
                 goto groupId;
             }
         }
@@ -366,13 +420,16 @@ namespace CourseApplication.Controller
 
             if (datas.Count() == 0)
             {
+                Console.ForegroundColor = ConsoleColor.Yellow;
                 Console.WriteLine("Sorry but we have no students");
+                Console.ResetColor();
                 return;
             }
 
-           // bunu yazmaq mentiqlidi yoxsa ele try catch - in icinde id onsuz tapilmayanda NotFound cixir, nece yazim
-
+            Console.ForegroundColor = ConsoleColor.Yellow;
             CorrectId: Console.WriteLine("Please, enter student id which you want to change:");
+            Console.ResetColor();
+
             GetAllStudents();
 
             int id;
@@ -384,13 +441,17 @@ namespace CourseApplication.Controller
 
                 if (string.IsNullOrWhiteSpace(idStr))
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine(ValidationMessages.Required);
+                    Console.ResetColor();
                     continue;
                 }
 
                 if (!int.TryParse(idStr, out id))
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine(ValidationMessages.FormatWrong);
+                    Console.ResetColor();
                     continue;
                 }
 
@@ -419,7 +480,9 @@ namespace CourseApplication.Controller
             {
                 if (newName[i] >= '0' && newName[i] <= '9')
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine(ValidationMessages.FormatWrong);
+                    Console.ResetColor();
                     goto Name;
                 }
             }
@@ -427,7 +490,9 @@ namespace CourseApplication.Controller
             char[] wrongElementsName = [' ', '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '_', '=', '+', '~', '~', '<', '>', ',', '.', '/', '?', ';', ':', '"', '{', '}', '[', ']', '"'];
             if (newName.Any(m => wrongElementsName.Contains(m)))
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.FormatWrong);
+                Console.ResetColor();
                 goto Name;
             }
 
@@ -445,7 +510,9 @@ namespace CourseApplication.Controller
             {
                 if (newSurname[i] >= '0' && newSurname[i] <= '9')
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine(ValidationMessages.FormatWrong);
+                    Console.ResetColor();
                     goto Surname;
                 }
             }
@@ -453,7 +520,9 @@ namespace CourseApplication.Controller
             char[] wrongElementsSurname = [' ', '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '_', '=', '+', '~', '~', '<', '>', ',', '.', '/', '?', ';', ':', '"', '{', '}', '[', ']', '"'];
             if (newSurname.Any(m => wrongElementsSurname.Contains(m)))
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.FormatWrong);
+                Console.ResetColor();
                 goto Surname;
             }
 
@@ -470,7 +539,9 @@ namespace CourseApplication.Controller
             }
             else if (!int.TryParse(age, out newAge))
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.FormatWrong);
+                Console.ResetColor();
                 goto Age;
             }
 
@@ -481,7 +552,7 @@ namespace CourseApplication.Controller
             }
 
             
-            //cahnge student email
+            //change student email
             Console.WriteLine($"Student email: {student.Email}");
             Console.WriteLine("Enter new student email (you also can required here):");
             Email: string newEmail = Console.ReadLine();
@@ -503,7 +574,9 @@ namespace CourseApplication.Controller
             }
             if (count != 1)
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.FormatWrong);
+                Console.ResetColor();
                 goto Email;
             }
 
@@ -511,12 +584,14 @@ namespace CourseApplication.Controller
 
             if (newEmail.Any(m => wrongElementsEmail.Contains(m)))
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.FormatWrong);
+                Console.ResetColor();
                 goto Email;
             }
 
             //change student group
-            Console.WriteLine($"Student group: {student.Group.Id}: {student.Group.Name}");
+            Console.WriteLine($"Student group: {student.Group.Name}");
             Console.WriteLine("You can see our groups here:");
             
             var groups = _groupService.GetAll();
@@ -526,7 +601,9 @@ namespace CourseApplication.Controller
                 Console.WriteLine($"{item.Id}:{item.Name}, {item.Room}: {item.Teacher}");
             }
 
-            Console.WriteLine("Enter new student group id (you also can required here):");
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("Enter new student group (you also can required here):");
+            Console.ResetColor();
             NewGroup: string newGroup = Console.ReadLine();
 
             Group group;
@@ -535,24 +612,28 @@ namespace CourseApplication.Controller
             {
                 group = student.Group;
             }
-            else if (int.TryParse(newGroup, out int rightGroup))
+
+            if(int.TryParse(newGroup, out int wrongtGroup))
             {
-                group = _groupService.GetById(rightGroup);
-                
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine(ValidationMessages.FormatWrong);
+                Console.ResetColor();
+                goto NewGroup;
+            }
+            else
+            {
+                string input = newGroup.ToLower().Trim().Replace(" ", "");
+
+                group = _groupService.GetAll().Where(m => m.Name.ToLower().Trim().Replace(" ", "") == input).FirstOrDefault();
 
                 if (group == null)
                 {
                     Console.WriteLine("Group not found.");
-                    return;
+                    goto NewGroup;
                 }
             }
-            else
-            {
-                
-                Console.WriteLine(ValidationMessages.FormatWrong);
-                goto NewGroup;
-            }
 
+            _studentService.Update(id, newName, newSurname, newAge, newEmail, group);
             Console.WriteLine(ValidationMessages.Success);
         }
     

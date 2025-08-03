@@ -19,16 +19,19 @@ namespace CourseApplication.Controller
     public class GroupController
     {
         private readonly IGroupService _groupService;
+        private readonly IStudentService _studentService;
 
         public GroupController()
         {
             _groupService = new GroupService();
+            _studentService = new StudentService();
         }
 
         public void Create()
         {
             Console.WriteLine("Enter group name:");
             Name: string name = Console.ReadLine();
+            Group group;
 
             if (string.IsNullOrWhiteSpace(name))
             {
@@ -36,9 +39,17 @@ namespace CourseApplication.Controller
                 goto Name;
             }
 
+            string normalizedName = name.ToLower().Trim().Replace(" ", "");
+
+            bool exists = AppDbContext<Group>.datas.Any(m => m.Name.ToLower().Trim().Replace(" ", "") == normalizedName);
+
+            if (exists)
+            {
+                Console.WriteLine("We have group with this name, please change group name");
+                goto Name;
+            }
+
             name = name.Trim();
-
-
 
             string teacherName;
             Console.WriteLine("Enter teacher name:");
@@ -78,13 +89,18 @@ namespace CourseApplication.Controller
                 goto Room;
             }
 
-            _groupService.Create(new Domain.Models.Group
+            group = new Group 
             {
-                Name = name.Trim(),
+                Name = name.Trim().ToUpper(),
                 Teacher = teacherName.Trim(),
                 Room = room.Trim()
-            });
+            };
+
+            _groupService.Create(group);
+            Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine(ValidationMessages.Success);
+            Console.ResetColor();
+
 
         }
 
@@ -136,8 +152,9 @@ namespace CourseApplication.Controller
                 return;
             }
 
-            Console.WriteLine("Enter group id:");
+
             GetAll();
+            Console.WriteLine("Enter group id:");
             Id: string idstr = Console.ReadLine();
 
             try
@@ -150,14 +167,101 @@ namespace CourseApplication.Controller
 
                 if (int.TryParse(idstr, out int id))
                 {
-                    _groupService.Delete(id);
-                    Console.WriteLine(ValidationMessages.Success);
+                    var group = _groupService.GetById(id);
+
+                    var studentsInGroup = _studentService.GetAllStudents().Where(s => s.Group.Id == group.Id).ToList();
+
+                    if (studentsInGroup.Count == 0)
+                    {
+                        _groupService.Delete(group.Id);
+                        Console.ForegroundColor = ConsoleColor.Green;
+                        Console.WriteLine(ValidationMessages.Success);
+                        Console.ResetColor();
+                        return;
+                    }
+
+                    Console.ForegroundColor = ConsoleColor.Yellow;
+                    Console.WriteLine("Please choose what do you want to do?");
+                    Console.Write("1 - change students group, 2 - remove students: ");
+                    Console.ResetColor();
+
+                Options: string choose = Console.ReadLine();
+                    if(choose == "1")
+                    {
+                        var otherGroups = datas.Where(m => m.Id != group.Id).ToList();
+                        if (otherGroups.Count == 0)
+                        {
+                            Console.ForegroundColor = ConsoleColor.Yellow;
+                            Console.WriteLine("We have not other groups, you can not change students group");
+                            Console.ResetColor();
+                            return;
+                        }
+
+                        Console.ForegroundColor = ConsoleColor.Yellow;
+                        Console.WriteLine("Select new group to move students to: ");
+                        Console.ResetColor();
+                        foreach (var item in otherGroups)
+                        {
+                            Console.WriteLine($"{item.Id}: {item.Name}, {item.Teacher}, Room: {item.Room}");
+                        }
+
+                        GetNewGroupId: string newGroupIdStr = Console.ReadLine();
+
+                        if (!int.TryParse(newGroupIdStr, out int newGroupId))
+                        {
+                            Console.WriteLine(ValidationMessages.FormatWrong);
+                            goto GetNewGroupId;
+                        }
+
+                        var newGroup = _groupService.GetById(newGroupId);
+
+                        if (newGroup == null || newGroup.Id == group.Id)
+                        {
+                            Console.ForegroundColor = ConsoleColor.Yellow;
+                            Console.WriteLine("Please enter right group");
+                            Console.ResetColor();
+                            goto GetNewGroupId;
+                        }
+
+                        foreach(var student in studentsInGroup)
+                        {
+                            student.Group = newGroup;
+                        }
+
+                        _groupService.Delete(id);
+                        Console.ForegroundColor = ConsoleColor.Green;
+                        Console.WriteLine(ValidationMessages.Success);
+                        Console.ResetColor();
+                    }
+                    else if (choose == "2")
+                    {
+                        foreach (var student in studentsInGroup)
+                        {
+                            _studentService.Delete(student.Id);
+                        }
+
+                        _groupService.Delete(id);
+                        Console.ForegroundColor = ConsoleColor.Green;
+                        Console.WriteLine(ValidationMessages.Success);
+                        Console.ResetColor();
+                    }
+                    else
+                    {
+                        Console.ForegroundColor = ConsoleColor.Yellow;
+                        Console.WriteLine("Please choose right option");
+                        Console.ResetColor();
+                        goto Options;
+                    }
+
                 }
                 else
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine(ValidationMessages.FormatWrong);
+                    Console.ResetColor();
                     goto Id;
                 }
+                
             }
             catch (NotFoundExceptions ex)
             {
@@ -172,7 +276,9 @@ namespace CourseApplication.Controller
 
             if(group.Count() == 0)
             {
+                Console.ForegroundColor = ConsoleColor.Yellow;
                 Console.WriteLine("Sorry but we have no groups");
+                Console.ResetColor();
                 return;
             }
 
@@ -187,7 +293,9 @@ namespace CourseApplication.Controller
             var group = _groupService.GetAll();
             if( group.Count() == 0)
             {
+                Console.ForegroundColor = ConsoleColor.Yellow;
                 Console.WriteLine("sorry but we have no groups");
+                Console.ResetColor();
                 return;
             }
 
@@ -198,7 +306,9 @@ namespace CourseApplication.Controller
 
             if (string.IsNullOrWhiteSpace(room))
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.Required);
+                Console.ResetColor();
                 goto Room;
             }
 
@@ -207,6 +317,7 @@ namespace CourseApplication.Controller
                 if (groups.Count() == 0)
                 {
                     throw new NotFoundExceptions("NotFound");
+                    
                 }
             }
             catch (NotFoundExceptions ex)
@@ -229,7 +340,9 @@ namespace CourseApplication.Controller
             var datas = _groupService.GetAll();
             if (datas.Count() == 0)
             {
+                Console.ForegroundColor = ConsoleColor.Yellow;
                 Console.WriteLine("Sorry but we have no groups");
+                Console.ResetColor();
                 return;
             }
 
@@ -238,7 +351,9 @@ namespace CourseApplication.Controller
 
             if (string.IsNullOrWhiteSpace(teacherCheck))
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.Required);
+                Console.ResetColor();
                 goto Teacher;
             }
 
@@ -253,7 +368,9 @@ namespace CourseApplication.Controller
 
             if(int.TryParse(teacherCheck, out int teacher))
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(ValidationMessages.FormatWrong);
+                Console.ResetColor();
                 goto Teacher;
             }
 
@@ -279,7 +396,9 @@ namespace CourseApplication.Controller
         }
         public void Update()
         {
+            Console.ForegroundColor = ConsoleColor.Yellow;
         CorrectId: Console.WriteLine("Please, enter group id which you want to change:");
+            Console.ResetColor();
             GetAll();
 
             int id;
@@ -291,13 +410,17 @@ namespace CourseApplication.Controller
 
                 if (string.IsNullOrWhiteSpace(idStr))
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine(ValidationMessages.Required);
+                    Console.ResetColor();
                     continue;
                 }
 
                 if (!int.TryParse(idStr, out id))
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine(ValidationMessages.FormatWrong);
+                    Console.ResetColor();
                     continue;
                 }
 
@@ -316,21 +439,54 @@ namespace CourseApplication.Controller
             // change group name
             Console.WriteLine($"Group name: {group.Name}");
             Console.Write("Enter new name (you also can required here):");
-            string newName = Console.ReadLine();
+            NewName: string newName = Console.ReadLine();
 
             if (string.IsNullOrWhiteSpace(newName))
             {
                 newName = group.Name;
             }
+            else
+            {
 
-            // change group teacher
-            Console.WriteLine($"Group teacher: {group.Teacher}");
+                string normalizedName = newName.ToLower().Trim().Replace(" ", "");
+
+                bool exists = AppDbContext<Group>.datas.Any(m => m.Name.ToLower().Trim().Replace(" ", "") == normalizedName);
+
+                if (exists)
+                {
+                    Console.ForegroundColor = ConsoleColor.Yellow;
+                    Console.WriteLine("We have group with this name, please change group name");
+                    Console.ResetColor();
+                    goto NewName;
+                }
+            }
+
+
+
+                // change group teacher
+                Console.WriteLine($"Group teacher: {group.Teacher}");
             Console.Write("Enter new teacher (you also can required here): ");
-            string newTeacher = Console.ReadLine();
+            NewTeacher: string newTeacher = Console.ReadLine();
 
             if (string.IsNullOrWhiteSpace(newTeacher))
             {
                 newTeacher = group.Teacher;
+            }
+
+                for (int i = 0; newTeacher.Length > i; i++)
+                {
+                    if (newTeacher[i] >= '0' && newTeacher[i] <= '9')
+                    {
+                        Console.WriteLine(ValidationMessages.FormatWrong);
+                        goto NewTeacher;
+                    }
+                }
+
+            char[] wrongElementsTeacher = [' ', '!', '@', '#', '$', '%', '^', '&','*', '(', ')', '-', '_', '=', '+', '~', '~', '<', '>', ',', '.', '/', '?', ';', ':', '"', '{', '}', '[', ']', '"'];
+            if (newTeacher.Any(m => wrongElementsTeacher.Contains(m)))
+            {
+                Console.WriteLine(ValidationMessages.FormatWrong);
+                goto NewTeacher;
             }
 
             // change group room
@@ -345,7 +501,9 @@ namespace CourseApplication.Controller
 
             _groupService.Update(id, newName, newTeacher, newRoom);
 
+            Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine(ValidationMessages.Success);
+            Console.ResetColor();
         }
 
 
